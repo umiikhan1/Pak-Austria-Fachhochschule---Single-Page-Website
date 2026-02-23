@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pak-Austria Fachhochschule: Institute of Applied Sciences and Technology</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 42, 91, 0.98);
+            padding: 12px 80px;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+        
+        .logo img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ffc107;
+        }
+        
+        .logo h1 {
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            line-height: 1.4;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-size: 15px;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ffc107;
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #ffc107;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 32, 66, 0.75), rgba(0, 32, 66, 0.75)),
+                        url('images/images.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .hero-content {
+            color: white;
+            max-width: 900px;
+        }
+        
+        .hero-content h1 {
+            font-size: 52px;
+            margin-bottom: 25px;
+            animation: fadeInUp 1s ease;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero-content p {
+            font-size: 22px;
+            margin-bottom: 35px;
+            animation: fadeInUp 1s ease 0.3s both;
+            opacity: 0.95;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 16px 45px;
+            background: #ffc107;
+            color: #002a5b;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease 0.6s both;
+            box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
+        }
+        
+        .btn:hover {
+            background: #ffca2c;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 193, 7, 0.5);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .section {
+            padding: 90px 80px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 38px;
+            color: #002a5b;
+            margin-bottom: 20px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: #ffc107;
+            border-radius: 2px;
+        }
+        
+        .about {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1300px;
+            margin: 0 auto;
+            align-items: center;
+        }
+        
+        .about-text h3 {
+            font-size: 32px;
+            color: #002a5b;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        
+        .about-text p {
+            margin-bottom: 18px;
+            color: #555;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+        
+        .about-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+        }
+        
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            right: 15px;
+            bottom: 15px;
+            border: 3px solid #ffc107;
+            border-radius: 20px;
+            z-index: 1;
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            transition: transform 0.7s;
+            display: block;
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.08);
+        }
+        
+        .programs {
+            background: white;
+        }
+        
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        
+        .program-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            border: 1px solid #eee;
+        }
+        
+        .program-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+        
+        .program-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .program-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        .program-content {
+            padding: 28px;
+        }
+        
+        .program-content h3 {
+            color: #002a5b;
+            margin-bottom: 12px;
+            font-size: 23px;
+            font-weight: 700;
+        }
+        
+        .program-content p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        
+        .campus {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        
+        .campus-gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        
+        .campus-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            height: 280px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .campus-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+        
+        .campus-item:hover img {
+            transform: scale(1.15);
+        }
+        
+        .campus-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 42, 91, 0.95));
+            padding: 25px 20px;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.4s;
+        }
+        
+        .campus-overlay h4 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .campus-item:hover .campus-overlay {
+            transform: translateY(0);
+        }
+        
+        .stats {
+            background: linear-gradient(rgba(0, 42, 91, 0.92), rgba(0, 42, 91, 0.92)),
+                        url('images/images\ \(2\).jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 100px 80px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .stat-item {
+            color: white;
+            padding: 30px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-item h3 {
+            font-size: 52px;
+            color: #ffc107;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        
+        .stat-item p {
+            font-size: 17px;
+            font-weight: 500;
+        }
+        
+        .contact {
+            background: white;
+        }
+        
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        
+        .contact-info h3 {
+            color: #002a5b;
+            font-size: 30px;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        
+        .contact-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+        
+        .contact-item span {
+            width: 45px;
+            height: 45px;
+            background: #002a5b;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .contact-form {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 45px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .contact-form h3 {
+            color: #002a5b;
+            font-size: 30px;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 16px 20px;
+            margin-bottom: 18px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: border-color 0.3s;
+            background: white;
+        }
+        
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #002a5b;
+        }
+        
+        .contact-form textarea {
+            height: 130px;
+            resize: none;
+        }
+        
+        .contact-form button {
+            width: 100%;
+            padding: 18px;
+            background: #002a5b;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .contact-form button:hover {
+            background: #003d80;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 42, 91, 0.3);
+        }
+        
+        footer {
+            background: #001a33;
+            color: white;
+            padding: 60px 80px 25px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 50px;
+            max-width: 1300px;
+            margin: 0 auto 40px;
+        }
+        
+        .footer-section h4 {
+            color: #ffc107;
+            margin-bottom: 25px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .footer-section p,
+        .footer-section li {
+            color: #bbb;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: #ffc107;
+            padding-left: 8px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #888;
+            font-size: 14px;
+        }
+        
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            padding: 10px;
+        }
+        
+        .menu-toggle span {
+            width: 28px;
+            height: 3px;
+            background: white;
+            transition: all 0.3s;
+            border-radius: 2px;
+        }
+        
+        @media (max-width: 1024px) {
+            .campus-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                padding: 12px 25px;
+            }
+            
+            .logo h1 {
+                font-size: 13px;
+            }
+            
+            nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #002a5b;
+                padding: 25px;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 18px;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .hero-content h1 {
+                font-size: 32px;
+            }
+            
+            .hero-content p {
+                font-size: 17px;
+            }
+            
+            .section {
+                padding: 60px 25px;
+            }
+            
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-image img {
+                height: 300px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .campus-gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .stats {
+                padding: 60px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="images/download.jpg" alt="University Logo">
+            <h1>PAK-AUSTRIA<br>Fachhochschule</h1>
+        </div>
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav id="nav">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#programs">Programs</a></li>
+                <li><a href="#campus">Campus</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Pak-Austria Fachhochschule: Institute of Applied Sciences and Technology</h1>
+            <p>Excellence in Applied Sciences and Technology Education</p>
+            <a href="#programs" class="btn">Explore Programs</a>
+        </div>
+    </section>
+
+    <section id="about" class="section about">
+        <div class="section-title">
+            <h2>About Our University</h2>
+        </div>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Shaping Future Leaders in Applied Sciences</h3>
+                <p>Pak-Austria Fachhochschule: Institute of Applied Sciences and Technology is a premier educational institution dedicated to providing world-class education in applied sciences and technology.</p>
+                <p>Our university combines theoretical knowledge with practical application, preparing students to meet the challenges of the modern technological landscape. We foster innovation, research, and entrepreneurship through our comprehensive programs.</p>
+                <p>With state-of-the-art facilities and experienced faculty, we are committed to academic excellence and the holistic development of every student.</p>
+            </div>
+            <div class="about-image">
+                <img src="images/images.jpg" alt="University Building">
+            </div>
+        </div>
+    </section>
+
+    <section id="programs" class="section programs">
+        <div class="section-title">
+            <h2>Academic Programs</h2>
+        </div>
+        <div class="programs-grid">
+            <div class="program-card">
+                <img src="images/images (1).jpg" alt="Computer Science">
+                <div class="program-content">
+                    <h3>Computer Science</h3>
+                    <p>Comprehensive programs in software development, AI, machine learning, and data science with hands-on training.</p>
+                </div>
+            </div>
+            <div class="program-card">
+                <img src="images/images (2).jpg" alt="Engineering">
+                <div class="program-content">
+                    <h3>Engineering</h3>
+                    <p>Civil, Electrical, Mechanical, and Computer Engineering programs with industry partnerships.</p>
+                </div>
+            </div>
+            <div class="program-card">
+                <img src="images/images (3).jpg" alt="Business Administration">
+                <div class="program-content">
+                    <h3>Business Administration</h3>
+                    <p>Modern business education with focus on entrepreneurship, management, and international trade.</p>
+                </div>
+            </div>
+            <div class="program-card">
+                <img src="images/images.jpg" alt="Applied Sciences">
+                <div class="program-content">
+                    <h3>Applied Sciences</h3>
+                    <p>Research-oriented programs in physics, chemistry, and mathematics with practical applications.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="campus" class="section campus">
+        <div class="section-title">
+            <h2>Campus Life</h2>
+        </div>
+        <div class="campus-gallery">
+            <div class="campus-item">
+                <img src="images/images.jpg" alt="Campus View">
+                <div class="campus-overlay">
+                    <h4>Modern Campus</h4>
+                </div>
+            </div>
+            <div class="campus-item">
+                <img src="images/download (1).jpg" alt="Library">
+                <div class="campus-overlay">
+                    <h4>Research Library</h4>
+                </div>
+            </div>
+            <div class="campus-item">
+                <img src="images/images (1).jpg" alt="Labs">
+                <div class="campus-overlay">
+                    <h4>State-of-the-Art Labs</h4>
+                </div>
+            </div>
+            <div class="campus-item">
+                <img src="images/images (2).jpg" alt="Sports">
+                <div class="campus-overlay">
+                    <h4>Sports Facilities</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>5000+</h3>
+                <p>Students</p>
+            </div>
+            <div class="stat-item">
+                <h3>200+</h3>
+                <p>Faculty Members</p>
+            </div>
+            <div class="stat-item">
+                <h3>50+</h3>
+                <p>Programs</p>
+            </div>
+            <div class="stat-item">
+                <h3>10000+</h3>
+                <p>Alumni</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section contact">
+        <div class="section-title">
+            <h2>Contact Us</h2>
+        </div>
+        <div class="contact-content">
+            <div class="contact-info">
+                <h3>Get in Touch</h3>
+                <div class="contact-item">
+                    <span>📍</span>
+                    <p>Main Campus, City Center, Pakistan</p>
+                </div>
+                <div class="contact-item">
+                    <span>📞</span>
+                    <p>+92-XXX-XXXXXXX</p>
+                </div>
+                <div class="contact-item">
+                    <span>✉️</span>
+                    <p>info@pafh.edu.pk</p>
+                </div>
+                <div class="contact-item">
+                    <span>🌐</span>
+                    <p>www.pafh.edu.pk</p>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h3>Send Message</h3>
+                <form action="https://formspree.io/f/mgolpppv" method="POST">
+                    <input type="text" name="name" placeholder="Your Name" required>
+                    <input type="email" name="email" placeholder="Your Email" required>
+                    <input type="text" name="subject" placeholder="Subject" required>
+                    <textarea name="message" placeholder="Your Message" required></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#programs">Programs</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Programs</h4>
+                <ul>
+                    <li><a href="#">Computer Science</a></li>
+                    <li><a href="#">Engineering</a></li>
+                    <li><a href="#">Business Administration</a></li>
+                    <li><a href="#">Applied Sciences</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <p>Stay connected with us on social media for latest updates and announcements.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Pak-Austria Fachhochschule: Institute of Applied Sciences and Technology. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('nav');
+            nav.classList.toggle('active');
+        }
+
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('nav').classList.remove('active');
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(0, 42, 91, 1)';
+            } else {
+                header.style.background = 'rgba(0, 42, 91, 0.98)';
+            }
+        });
+
+        function submitForm(event) {
+            event.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            event.target.reset();
+        }
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.program-card, .campus-item, .stat-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
